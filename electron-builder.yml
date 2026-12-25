@@ -1,0 +1,30 @@
+appId: com.phoneshop.app
+productName: PhoneShop
+copyright: "Copyright © 2026"
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - package.json
+  - "!**/*.map"
+asar: true
+asarUnpack:
+  - "**/node_modules/better-sqlite3/**"
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+  artifactName: "PhoneShop-Setup-${version}.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "نظام المحل"
+  installerLanguages: [ar_EG, en_US]
+  language: "1053"
+  warningsAsErrors: false
+  deleteAppDataOnUninstall: false

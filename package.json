@@ -1,0 +1,41 @@
+{
+  "name": "phoneshop",
+  "productName": "PhoneShop",
+  "version": "1.0.1",
+  "description": "Phone repair shop management system (Arabic RTL, offline, SQLite)",
+  "main": "dist/main/index.js",
+  "author": "Ahmed Goda",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build:main": "node scripts/build-main.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "start": "npm run build && electron .",
+    "dev": "npm run build:main && concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "dist": "npm run build && electron-builder --win nsis",
+    "dist:dir": "npm run build && electron-builder --win --dir",
+    "smoke": "esbuild scripts/smoke.ts --bundle --platform=node --format=cjs --target=node20 --external:better-sqlite3 --outfile=.tmp/smoke.cjs --log-level=error && node .tmp/smoke.cjs",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1"
+  },
+  "optionalDependencies": {},
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.0",
+    "cross-env": "^10.0.0",
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.0.0",
+    "wait-on": "^8.0.4"
+  }
+}
